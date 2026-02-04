@@ -1,54 +1,66 @@
 use std::fs;
 use std::path::Path;
 
-use crate::config::STAGE_PATH;
+use crate::config::{STAGE_PATH_LOCAL, STAGE_PATH_ONLINE};
 
 pub fn run() {
-    let stage_path = STAGE_PATH.display().to_string();
-    let path = Path::new(&stage_path);
-
     println!("Listing staged packages...\n");
 
-    if !path.exists() {
-        println!("Failed to access stage directory.");
-        println!("Reason: Configured stage path does not exist\n");
-        return;
-    }
+    // Função auxiliar para listar pacotes de um caminho específico
+    fn list_packages(path: &Path, label: &str) -> usize {
+        println!("Checking {}...", label);
 
-    let entries = match fs::read_dir(path) {
-        Ok(e) => e,
-        Err(_) => {
-            println!("Failed to read stage directory.");
-            println!("Reason: Unable to access directory contents\n");
-            return;
+        if !path.exists() {
+            println!("  - Directory does not exist: {}\n", path.display());
+            return 0;
         }
-    };
 
-    let mut count = 0;
+        let entries = match fs::read_dir(path) {
+            Ok(e) => e,
+            Err(_) => {
+                println!("  - Failed to read directory contents: {}\n", path.display());
+                return 0;
+            }
+        };
 
-    for entry in entries {
-        match entry {
-            Ok(entry) => {
-                let file_path = entry.path();
+        let mut count = 0;
 
-                if file_path.extension().and_then(|ext| ext.to_str()) == Some("belchi") {
-                    if let Some(file_name) = file_path.file_stem() {
-                        println!("- {}", file_name.to_string_lossy());
-                        count += 1;
+        for entry in entries {
+            match entry {
+                Ok(entry) => {
+                    let file_path = entry.path();
+
+                    if file_path.extension().and_then(|ext| ext.to_str()) == Some("bellchi") {
+                        if let Some(file_name) = file_path.file_stem() {
+                            println!("  - {}", file_name.to_string_lossy());
+                            count += 1;
+                        }
                     }
                 }
-            }
-            Err(_) => {
-                println!("Failed to process a file entry.");
-                println!("Reason: Entry could not be read\n");
+                Err(_) => {
+                    println!("  - Failed to process a file entry.");
+                }
             }
         }
+
+        if count == 0 {
+            println!("  - No packages found in {}\n", label);
+        } else {
+            println!("  - Total in {}: {}\n", label, count);
+        }
+
+        count
     }
 
-    if count == 0 {
-        println!("No packages found in stage.");
-        println!("Ensure that package files are correctly staged before listing\n");
+    let local_count = list_packages(&STAGE_PATH_LOCAL, "Local Stage");
+    let online_count = list_packages(&STAGE_PATH_ONLINE, "Online Stage");
+
+    let total = local_count + online_count;
+
+    if total == 0 {
+        println!("No staged packages found in either local or online stage.");
+        println!("Ensure package files are correctly placed in the respective directories.\n");
     } else {
-        println!("\nTotal packages found: {}", count);
+        println!("Total packages found across both stages: {}\n", total);
     }
 }

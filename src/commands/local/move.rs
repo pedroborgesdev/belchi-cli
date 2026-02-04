@@ -6,8 +6,8 @@ use crate::config::STAGE_PATH;
 
 pub fn run(file: &str) {
     let stage_path = STAGE_PATH.display().to_string();
-    let stage_file_path = Path::new(&stage_path).join(format!("{}.belchi", file));
-    let target_file_name = format!("{}.belchi", file);
+    let stage_file_path = Path::new(&stage_path).join(format!("{}.bellchi", file));
+    let target_file_name = format!("{}.bellchi", file);
     let target_file_path = Path::new(&target_file_name);
 
     println!("Retrieving package '{}' from stage...", file);

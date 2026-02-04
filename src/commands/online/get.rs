@@ -2,7 +2,7 @@ use std::fs::File;
 use std::io::{self, copy, Write};
 use reqwest::header::CONTENT_DISPOSITION;
 
-use crate::config::{API_URL, STAGE_PATH};
+use crate::config::{API_URL, STAGE_PATH_ONLINE};
 
 pub fn run(package: &str) {
     println!("Fetching package '{}' from {}...", package, API_URL);
@@ -50,7 +50,7 @@ fn handle_response(mut resp: reqwest::blocking::Response) {
         }
     }
 
-    let path = STAGE_PATH.join(&filename);
+    let path = STAGE_PATH_ONLINE.join(&filename);
 
     if path.exists() {
         print!("\nFile already exists. Overwrite it? (y/N): ");

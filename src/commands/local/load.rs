@@ -2,12 +2,24 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use crate::config::STAGE_PATH;
+use crate::config::{STAGE_PATH_LOCAL, STAGE_PATH_ONLINE};
 
 pub fn run(name: &str) {
-    println!("Loading package '{}' from stage...", name);
+    let (stage_path, clean_name) = if name.starts_with('@') {
+        (
+            STAGE_PATH_ONLINE.clone(),
+            name.trim_start_matches('@'),
+        )
+    } else {
+        (
+            STAGE_PATH_LOCAL.clone(),
+            name,
+        )
+    };
 
-    let script_path = STAGE_PATH.join(format!("{}.belchi", name));
+    println!("Loading package '{}' from stage...", clean_name);
+
+    let script_path = stage_path.join(format!("{}.bellchi", clean_name));
 
     let content = match fs::read_to_string(&script_path) {
         Ok(c) => c,
@@ -25,9 +37,9 @@ pub fn run(name: &str) {
 
     for line in content.lines().map(str::trim) {
         match line {
-            "!FOLDERS [" => current_section = Some("FOLDERS"),
-            "!FILES [" => current_section = Some("FILES"),
-            "!CONTENT [" => current_section = Some("CONTENT"),
+            "FOLDERS = [" => current_section = Some("FOLDERS"),
+            "FILES = [" => current_section = Some("FILES"),
+            "CONTENT = [" => current_section = Some("CONTENT"),
             "]" => current_section = None,
             _ => {
                 if let Some(section) = current_section {

@@ -2,13 +2,13 @@ use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
 #[command(
-    bin_name = "belchi", 
+    bin_name = "bell", 
     author = "Pedro Borges", 
     version = "1.0", 
-    about = "Belchi - Structure Packager & Loader\nMaded by @pedroborgesdev\n\nContact me:\n  Linkedin:   Pedro Borges\n  Github:     pedroborgesdev", 
+    about = "Bellchi - Structure Packager & Loader\nMaded by @pedroborgesdev\n\nContact me:\n  Linkedin:   Pedro Borges\n  Github:     pedroborgesdev", 
     long_about = None
 )]
-#[command(color = clap::ColorChoice::Never, after_help = "Enjoy Belchi!")]
+#[command(color = clap::ColorChoice::Never, after_help = "Enjoy Bellchi!")]
 
 pub struct Cli {
     #[command(subcommand)]
@@ -22,9 +22,12 @@ pub enum Command {
 
     #[command(about = "Login as an existing user\n")]
     Login,
+    
+    #[command(about = "Init the bellchi project")]
+    Init,
 
     #[command(about = "Record a new package structure")]
-    Rec(RecArgs),
+    Rec,
 
     #[command(about = "Save a file in stage with a specific version")]
     Stage(StageArgs),

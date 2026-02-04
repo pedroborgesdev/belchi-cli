@@ -17,12 +17,12 @@ pub fn run(file: &str, version: &str) {
 }
 
 fn moving_file(file: &str, path: &str, version: &str) -> io::Result<()> {
-    let file_path = Path::new(file).with_extension("belchi");
+    let file_path = Path::new(file).with_extension("bellchi");
     let target_path = Path::new(path).join(file_path.file_name().unwrap());
 
     if !file_path.exists() {
         println!("\nFailed to locate specified file.");
-        println!("Reason: '{}.belchi' not found\n", file);
+        println!("Reason: '{}.bellchi' not found\n", file);
         return Ok(());
     }
 

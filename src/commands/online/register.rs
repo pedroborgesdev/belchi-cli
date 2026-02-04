@@ -70,7 +70,7 @@ fn handle_response(resp: reqwest::blocking::Response) {
             .and_then(|u| u.as_str()) 
         {
             println!("Welcome, {}!", username);
-            println!("To login use: 'belchi login'\n");
+            println!("To login use: 'bellchi login'\n");
         }
     } else {
         println!("\nRegistration failed!");

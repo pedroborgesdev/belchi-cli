@@ -1,12 +1,12 @@
 use reqwest::blocking::multipart;
 use std::fs;
 
-use crate::config::{API_URL, STAGE_PATH, PROGRAM_PATH};
+use crate::config::{API_URL, STAGE_PATH_LOCAL, PROGRAM_PATH};
 
 pub fn run(package: &str) {
     println!("Uploading package to {}", API_URL);
 
-    let script_path = STAGE_PATH.join(format!("{}.belchi", package));
+    let script_path = STAGE_PATH_LOCAL.join(format!("{}.bellchi", package));
     let content = match fs::read_to_string(&script_path) {
         Ok(c) => {
             c
@@ -104,7 +104,7 @@ fn handle_response(resp: reqwest::blocking::Response) {
             .and_then(|data| data.get("package"))
             .and_then(|e| e.as_str())
         {
-            println!("To retrieve your package, use 'belchi get {}'\n", package);
+            println!("To retrieve your package, use 'bellchi get {}'\n", package);
         }
     } else {
         println!("\nPackage upload failed!");

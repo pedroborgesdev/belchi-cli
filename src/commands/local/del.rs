@@ -1,13 +1,24 @@
 use std::fs;
 use std::path::Path;
 
-use crate::config::STAGE_PATH;
+use crate::config::{STAGE_PATH_LOCAL, STAGE_PATH_ONLINE};
 
 pub fn run(file: &str) {
-    let stage_path = STAGE_PATH.display().to_string();
-    let stage_file_path = Path::new(&stage_path).join(format!("{}.belchi", file));
+    let (stage_path, clean_file) = if file.starts_with('@') {
+        (
+            STAGE_PATH_ONLINE.display().to_string(),
+            file.trim_start_matches('@'), // Remove o '@' do começo
+        )
+    } else {
+        (
+            STAGE_PATH_LOCAL.display().to_string(),
+            file,
+        )
+    };
 
-    println!("Deleting package '{}' from stage...", file);
+    let stage_file_path = Path::new(&stage_path).join(format!("{}.bellchi", clean_file));
+
+    println!("Deleting package '{}' from stage...", clean_file);
 
     if !stage_file_path.exists() {
         println!("Failed to locate file in stage path.");
